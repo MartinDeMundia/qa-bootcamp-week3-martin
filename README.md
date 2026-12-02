@@ -1,58 +1,46 @@
-# QA Bootcamp: Week 3 starter
+## Running the Tests
 
-This is your starting point for Week 3. Create your own copy with **Use this template**, then clone your copy.
+### Setup
 
-## What's in here
-
-| Folder | What it's for |
-|---|---|
-| `data/` | `shop.db`, a SQLite database for an online hardware shop (customers, products, orders, order_items). |
-| `sql/` | Your SQL queries go here. |
-| `python_basics/` | Your Python practice scripts go here. |
-| `src/` | Code you will test: `chatbot/` (a returns-policy chatbot) and `agent/` (a customer-support agent). Treat both as black boxes: test them through their functions and don't read their code. |
-| `tests/` | Your pytest tests. `test_setup.py` checks your environment is ready. |
-
-## You need
-
-Python 3.9 or newer. Check with `python3 --version` (on Windows: `python --version`).
-
-## Set up
-
-Create a virtual environment in the project folder:
-
-```bash
-python3 -m venv venv
-```
-
-Activate it.
-
-Mac or Linux:
+Activate the virtual environment:
 
 ```bash
 source venv/bin/activate
 ```
 
-Windows:
-
-```
-venv\Scripts\activate
-```
-
-Install the packages:
+Install dependencies if needed:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Run the tests
+### Run all tests
 
 ```bash
-pytest
+python -m pytest -v
 ```
 
-You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tests can import the code directly:
+Run a specific test file:
 
-```python
-from chatbot import ask, all_answers
-from agent import run_agent
+```bash
+python -m pytest tests/test_api.py -v
 ```
+
+### Test Coverage
+
+| Test file | What it covers |
+|---|---|
+| `tests/test_pytest_basics.py` | Basic assertions and parameterized tests |
+| `tests/test_get_weather.py` | Weather function behaviour, including temperature boundaries |
+| `tests/test_is_prime.py` | Prime number checks using different inputs |
+| `tests/test_profile_validator.py` | Profile validation and handling of missing notification settings |
+| `tests/test_api.py` | Products API status, total count, and product fields |
+| `tests/test_cart.py` | Cart creation, adding products, and missing quantity validation |
+| `tests/test_shop_data.py` | SQL data-quality checks for customer references and duplicate emails |
+
+### Notes on Expected Failures
+
+- `test_missing_quantity_is_rejected` expects HTTP 422, but the API currently returns HTTP 404 when quantity is missing.
+- `test_every_order_has_a_customer` identifies three orders referencing customer IDs that do not exist.
+- `test_customer_emails_are_unique` identifies four customer records with duplicate email addresses.
+
