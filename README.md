@@ -1,46 +1,144 @@
-## Running the Tests
+## Running Tests and Experiments Mugambi M. Mundia
 
-### Setup
-
-Activate the virtual environment:
+Activate the virtual environment before running the tests:
 
 ```bash
 source venv/bin/activate
 ```
 
-Install dependencies if needed:
+### 1. Run the full regression test suite
+
+Run all tests inside the `tests/` directory:
 
 ```bash
-pip install -r requirements.txt
+pytest
 ```
 
-### Run all tests
+Run with verbose output:
 
 ```bash
-python -m pytest -v
+pytest -v
 ```
 
-Run a specific test file:
+### 2. Run individual Pytest test files
+
+**Pytest basics**
+```bash
+python3 -m pytest -v tests/test_pytest_basics.py
+```
+
+**Weather function**
+```bash
+python3 -m pytest -v tests/test_get_weather.py
+```
+
+**Prime number function**
+```bash
+python3 -m pytest -v tests/test_is_prime.py
+```
+
+**Profile validator**
+```bash
+pytest -v tests/test_profile_validator.py
+```
+
+### 3. API testing
+
+Run the API tests:
 
 ```bash
-python -m pytest tests/test_api.py -v
+pytest -v tests/test_api.py
 ```
 
-### Test Coverage
+Or:
 
-| Test file | What it covers |
-|---|---|
-| `tests/test_pytest_basics.py` | Basic assertions and parameterized tests |
-| `tests/test_get_weather.py` | Weather function behaviour, including temperature boundaries |
-| `tests/test_is_prime.py` | Prime number checks using different inputs |
-| `tests/test_profile_validator.py` | Profile validation and handling of missing notification settings |
-| `tests/test_api.py` | Products API status, total count, and product fields |
-| `tests/test_cart.py` | Cart creation, adding products, and missing quantity validation |
-| `tests/test_shop_data.py` | SQL data-quality checks for customer references and duplicate emails |
+```bash
+python3 -m pytest tests/test_api.py -v
+```
 
-### Notes on Expected Failures
+### 4. Cart testing
 
-- `test_missing_quantity_is_rejected` expects HTTP 422, but the API currently returns HTTP 404 when quantity is missing.
-- `test_every_order_has_a_customer` identifies three orders referencing customer IDs that do not exist.
-- `test_customer_emails_are_unique` identifies four customer records with duplicate email addresses.
+Run the cart tests:
 
+```bash
+python -m pytest tests/test_cart.py -v
+```
+
+### 5. Database and data quality testing
+
+Run the shop data tests:
+
+```bash
+python -m pytest tests/test_shop_data.py -v
+```
+
+### 6. Day 14 – Agent regression tests
+
+Run the support agent tests:
+
+```bash
+pytest tests/test_agent.py -v
+```
+
+These tests check:
+- Correct tool selection.
+- Correct tool arguments.
+- Expected order status changes.
+- Maximum number of tool calls.
+
+### 7. Day 14 – Chatbot policy experiments
+
+Run all experiments:
+
+```bash
+pytest experiments/
+```
+
+Run the chatbot rules experiment independently:
+
+```bash
+pytest experiments/test_chatbot_rules.py -v
+```
+
+These experiments evaluate chatbot responses against the Toolshop returns policy, including missing conditions, incorrect information and unsupported promises.
+
+### 8. Running the Requests practice script
+
+Run the Requests exercise:
+
+```bash
+python3 src/requests_practice.py
+```
+
+### 9. Useful Pytest commands
+
+Run a specific test function:
+
+```bash
+pytest tests/test_agent.py -v -k "uses_correct_tools"
+```
+
+Stop after the first failure:
+
+```bash
+pytest -x
+```
+
+Show detailed output:
+
+```bash
+pytest -vv
+```
+
+Run tests and display print statements:
+
+```bash
+pytest -s
+```
+
+### Notes
+
+- `tests/` contains the regression tests.
+- `experiments/` contains the Day 14 chatbot evaluation experiments.
+- Some agent tests currently expose intentional failures caused by incorrect tool selection, arguments and order updates. Keep these visible until the agent behaviour is corrected.
+- Use `pytest` for the regression suite and `pytest experiments/` for the experiments.
