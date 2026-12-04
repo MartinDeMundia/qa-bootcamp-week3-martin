@@ -14,7 +14,6 @@ def get_columns(db, table_name):
     strict=True,
     reason="Previously identified orphan orders require investigation."
 )
-
 def test_orders_reference_existing_customers(db):
     """
     Check referential integrity between orders and customers.
@@ -41,9 +40,11 @@ def test_orders_reference_existing_customers(db):
 
 @pytest.mark.xfail(
     strict=True,
-    reason="Previously identified duplicate customer emails require investigation."
+    reason=(
+        "Known database defect: duplicate email query identified "
+        "4 customer records sharing two email addresses."
+    )
 )
-
 def test_customer_emails_are_unique(db):
     """
     Check that customer email addresses are not duplicated.
