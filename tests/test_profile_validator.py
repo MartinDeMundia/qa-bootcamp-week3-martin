@@ -1,5 +1,5 @@
 
-from profile_validator import is_notified
+from src.profile_validator import is_notified
 
 
 # Case 1: User has notifications enabled

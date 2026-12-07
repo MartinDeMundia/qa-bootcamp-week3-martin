@@ -52,6 +52,20 @@ def test_add_product_to_cart(cart):
     )
 
 
+# def test_missing_quantity_is_rejected(cart):
+#     product_id = get_product_id()
+
+#     response = requests.post(
+#         f"{BASE_URL}/carts/{cart}",
+#         json={
+#             "product_id": product_id
+#         },
+#         timeout=10
+#     )
+
+#     assert response.status_code == 422
+#     assert "quantity" in response.text.lower()
+
 def test_missing_quantity_is_rejected(cart):
     product_id = get_product_id()
 
@@ -59,6 +73,9 @@ def test_missing_quantity_is_rejected(cart):
         f"{BASE_URL}/carts/{cart}",
         json={
             "product_id": product_id
+        },
+        headers={
+            "Accept": "application/json"
         },
         timeout=10
     )
